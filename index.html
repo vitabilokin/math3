@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Математична мелодрама · znohub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@700;800;900&family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#0C00FF;--bg:#DCE8FC;--surface:#FFFFFF;--soft:#EAF1FD;--ink:#0A0A1F;--muted:#5B6385;--line:#C9D7F5;--accent:#0C00FF;
+  --good:#0C00FF;--bad:#E0244A;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060A2E;--surface:#111745;--soft:#1A2160;--ink:#F2F4FF;--muted:#A7AEDB;--line:#2A3380;--accent:#8C86FF;--good:#8C86FF;--bad:#FF5C7A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#060A2E;--surface:#111745;--soft:#1A2160;--ink:#F2F4FF;--muted:#A7AEDB;--line:#2A3380;--accent:#8C86FF;--good:#8C86FF;--bad:#FF5C7A;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Google Sans","Product Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:14px 16px 28px;gap:16px}
+.top{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border-radius:999px;padding:10px 18px;color:var(--ink)}
+.logo{height:40px;width:auto;display:block;margin:-8px 0 -8px -14px}
+.count{color:var(--accent);font-weight:500;font-variant-numeric:tabular-nums}
+.display{font-family:"Alumni Sans","Arial Narrow",Impact,sans-serif;font-weight:900;line-height:.9;text-transform:uppercase}
+.hidden{display:none!important}
+.col{display:flex;flex-direction:column;gap:16px}
+
+/* cinema screen: always dark */
+.screen{background:radial-gradient(120% 90% at 50% 0%,#1B1FA8 0%,#070B2E 62%);color:#fff;border-radius:28px;padding:24px 22px 26px;position:relative;overflow:hidden}
+.screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px);pointer-events:none}
+.ep{font-size:15px;color:#AFC3FF;display:flex;justify-content:space-between;gap:10px;margin-bottom:16px}
+.quote{font-size:23px;line-height:1.38;margin:0;font-weight:500}
+.quote::before{content:"«"}.quote::after{content:"»"}
+.candle{position:absolute;right:16px;bottom:8px;font-size:34px;opacity:.9}
+.punch{margin:16px 0 0;font-size:16px;color:#C9D6FF;line-height:1.4}
+.punch b{color:#fff}
+
+.hero{text-align:center}
+.hero h1{font-size:clamp(44px,13.5vw,80px);margin:0 0 14px;overflow-wrap:anywhere}
+.hero p{margin:0 auto;font-size:17px;line-height:1.45;max-width:34ch;position:relative;z-index:1}
+.hero .ep{justify-content:center}
+.panel{background:var(--surface);border-radius:22px;padding:18px}
+.panel h3{margin:0 0 10px;font-size:16px}
+.panel p{margin:0;line-height:1.45;font-size:15.5px}
+.cta{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:17px 22px;font-size:18px;font-weight:700;width:100%}
+.cta:disabled{opacity:.4;cursor:default}
+.note{color:var(--muted);font-size:13.5px;text-align:center;margin:0;line-height:1.4}
+.bar{height:6px;border-radius:9px;background:var(--surface);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s}
+
+.q{font-weight:700;font-size:16.5px;margin:0}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--surface);border:2px solid transparent;border-radius:16px;padding:12px 14px;font-size:16px}
+.opt .l{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--soft);font-weight:700;font-size:15px}
+.opt.right{border-color:var(--good)}
+.opt.right .l{background:var(--brand);color:#fff}
+.opt.wrong{border-color:var(--bad)}
+.opt.wrong .l{background:var(--bad);color:#fff}
+.opts.locked .opt:not(.right):not(.wrong){opacity:.45}
+.task{background:var(--surface);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.task .tl{color:var(--muted);font-size:13.5px;margin:0}
+.task .tq{font-size:18px;line-height:1.4;margin:0;font-weight:500}
+.ans{display:flex;gap:10px}
+.ans input{flex:1;min-width:0;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:13px 14px;font-size:20px;font-weight:700}
+.ans button{flex:none;width:auto;padding:13px 20px;font-size:16px}
+.fb{border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45;background:var(--soft)}
+.fb b{display:block;margin-bottom:2px}
+.fb.ok{border-left:4px solid var(--good)}
+.fb.no{border-left:4px solid var(--bad)}
+.ans input.ok{border-color:var(--good)}.ans input.no{border-color:var(--bad)}
+
+/* pairs */
+.pair{background:var(--surface);border-radius:20px;padding:14px}
+.pair .pq{margin:0 0 10px;font-size:15.5px;line-height:1.4}
+.pair .pq b{color:var(--accent);margin-right:6px}
+.letters{display:flex;gap:6px}
+.letters button{flex:1;border:2px solid var(--line);background:var(--soft);border-radius:12px;padding:9px 0;font-weight:700}
+.letters button.sel{background:var(--brand);color:#fff;border-color:var(--brand)}
+.letters button.right{border-color:var(--good);background:var(--brand);color:#fff}
+.letters button.wrong{border-color:var(--bad);background:var(--bad);color:#fff}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:14.5px}
+.legend b{color:var(--accent);margin-right:4px}
+
+.result .big{font-size:110px;margin:0}
+.result .big small{font-size:.42em;opacity:.7}
+.result h2{font-size:40px;margin:6px 0 10px}
+.result p{margin:0;font-size:16px;line-height:1.45;position:relative;z-index:1}
+.cast{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cast li{display:flex;justify-content:space-between;gap:10px;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:7px}
+.cast li span:last-child{flex:none;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><span><svg class="logo" role="img" aria-label="znohub" viewBox="0 0 1080 500" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M209.489 342.271H98L154.306 242.18H98V208.021H209.489L153.183 308.112H209.489V342.271Z" fill="currentColor"/><path d="M262.55 342.271H228.466V207.77H236.706L247.942 220.831C253.436 215.807 259.636 211.956 266.545 209.277C273.536 206.514 280.819 205.133 288.393 205.133C296.55 205.133 304.249 206.723 311.49 209.905C318.731 213.002 325.057 217.314 330.467 222.84C335.877 228.282 340.122 234.687 343.201 242.054C346.364 249.338 347.946 257.124 347.946 265.413V342.271H313.862V265.413C313.862 261.897 313.196 258.59 311.865 255.492C310.533 252.31 308.702 249.548 306.371 247.203C304.041 244.859 301.336 243.017 298.256 241.678C295.177 240.338 291.889 239.668 288.393 239.668C284.814 239.668 281.443 240.338 278.28 241.678C275.118 243.017 272.371 244.859 270.04 247.203C267.71 249.548 265.879 252.31 264.547 255.492C263.215 258.59 262.55 261.897 262.55 265.413V342.271Z" fill="currentColor"/><path d="M536.858 341.989H502.793V155H536.858V214.082C540.934 211.001 545.135 208.836 549.461 207.587C553.787 206.254 558.196 205.588 562.688 205.588C570.923 205.588 578.66 207.17 585.897 210.335C593.134 213.416 599.415 217.704 604.739 223.2C610.146 228.613 614.389 234.983 617.467 242.311C620.628 249.556 622.208 257.3 622.208 265.544V341.989H587.894V265.544H588.143C588.143 262.047 587.478 258.758 586.147 255.677C584.816 252.512 582.986 249.764 580.656 247.433C578.327 245.101 575.624 243.269 572.546 241.937C569.468 240.604 566.182 239.938 562.688 239.938C559.111 239.938 555.742 240.604 552.581 241.937C549.419 243.269 546.674 245.101 544.345 247.433C542.016 249.764 540.186 252.512 538.855 255.677C537.524 258.758 536.858 262.047 536.858 265.544V341.989Z" fill="currentColor"/><path d="M743.745 326.375C741 328.873 738.047 331.246 734.886 333.495C731.808 335.66 728.563 337.575 725.153 339.241C721.742 340.823 718.207 342.072 714.546 342.988C710.969 343.987 707.309 344.487 703.566 344.487C695.33 344.487 687.594 343.029 680.356 340.115C673.119 337.2 666.755 333.078 661.265 327.749C655.858 322.336 651.574 315.799 648.412 308.138C645.335 300.394 643.796 291.734 643.796 282.157V208.211H677.736V282.157C677.736 286.654 678.401 290.693 679.732 294.273C681.147 297.771 683.018 300.727 685.348 303.142C687.677 305.557 690.38 307.389 693.458 308.638C696.62 309.887 699.989 310.512 703.566 310.512C707.06 310.512 710.345 309.72 713.423 308.138C716.584 306.473 719.33 304.308 721.659 301.643C723.988 298.978 725.818 295.98 727.149 292.65C728.48 289.235 729.146 285.738 729.146 282.157V208.211H763.211V341.989H754.975L743.745 326.375Z" fill="currentColor"/><path d="M923.055 273.913C923.055 284.406 921.267 293.982 917.69 302.642C914.113 311.303 909.246 318.756 903.091 325.001C896.935 331.163 889.697 335.951 881.379 339.365C873.143 342.78 864.284 344.487 854.8 344.487C845.4 344.487 836.541 342.738 828.222 339.241C819.986 335.743 812.749 330.872 806.51 324.626C800.354 318.381 795.488 310.97 791.911 302.392C788.334 293.732 786.545 284.239 786.545 273.913V155H820.735V217.454C822.565 215.123 824.77 213.041 827.348 211.209C830.01 209.377 832.839 207.878 835.834 206.712C838.911 205.546 842.073 204.672 845.317 204.089C848.561 203.423 851.722 203.09 854.8 203.09C864.284 203.09 873.143 204.88 881.379 208.461C889.697 211.958 896.935 216.872 903.091 223.2C909.246 229.529 914.113 237.023 917.69 245.684C921.267 254.261 923.055 263.671 923.055 273.913ZM888.741 273.913C888.741 268.75 887.826 263.962 885.996 259.549C884.249 255.052 881.836 251.18 878.758 247.932C875.68 244.685 872.062 242.145 867.902 240.313C863.826 238.481 859.459 237.565 854.8 237.565C850.142 237.565 845.733 238.606 841.573 240.687C837.497 242.686 833.92 245.392 830.842 248.807C827.764 252.137 825.352 256.01 823.605 260.423C821.858 264.753 820.985 269.25 820.985 273.913C820.985 279.076 821.858 283.864 823.605 288.278C825.352 292.691 827.764 296.522 830.842 299.769C833.92 303.017 837.497 305.598 841.573 307.514C845.733 309.346 850.142 310.262 854.8 310.262C859.459 310.262 863.826 309.346 867.902 307.514C872.062 305.598 875.68 303.017 878.758 299.769C881.836 296.522 884.249 292.691 885.996 288.278C887.826 283.864 888.741 279.076 888.741 273.913Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M425.732 338.583C461.769 338.583 490.983 309.368 490.983 273.332C490.983 237.296 461.769 208.081 425.732 208.081C389.694 208.081 360.48 237.296 360.48 273.332C360.48 309.368 389.694 338.583 425.732 338.583ZM423.259 237.994C419.411 234.658 413.588 235.074 410.253 238.922C406.918 242.77 407.334 248.594 411.182 251.93L434.717 272.326L410.864 295.022C407.176 298.532 407.031 304.37 410.541 308.058C414.051 311.748 419.888 311.892 423.577 308.382L453.652 279.762C458.201 275.435 458.031 268.129 453.286 264.015L423.259 237.994Z" fill="currentColor"/><path d="M982.001 318.678C982.001 331.708 971.603 342.271 958.776 342.271C945.949 342.271 935.551 331.708 935.551 318.678C935.551 305.647 945.949 295.084 958.776 295.084C971.603 295.084 982.001 305.647 982.001 318.678Z" fill="currentColor"/></svg></span><span class="count" id="count"></span></header>
+  <main id="main" class="col"></main>
+</div>
+
+<script>
+const LET=["А","Б","В","Г","Д"];
+// single episode: hero options (first = correct, shuffled at render), task: {q, a:[accepted], ex} or {q, choices:[first correct], ex}
+const S1=[
+ {h:"Паралельні прямі",q:"Ніколи не будуть разом. Типова френдзона.",o:["Перпендикулярні прямі","Дотична і коло","Прямі, що перетинаються","Бісектриса і кут"],
+  t:{q:"Прямі y = 3x + 1 і y = kx − 5 паралельні. Знайдіть k.",a:["3"],ex:"Паралельні прямі мають однаковий кутовий коефіцієнт: k = 3."}},
+ {h:"Дискримінант = 0",q:"Вони зустрілися лише раз. В одній точці. І цього виявилося достатньо.",o:["Дискримінант > 0","Дискримінант < 0","Паралельні прямі","Асимптота"],
+  t:{q:"Скільки коренів має рівняння x² − 4x + 4 = 0?",a:["1"],ex:"D = 16 − 16 = 0, отже корінь один: x = 2."}},
+ {h:"Дискримінант < 0",q:"Вони могли бути ідеальною парою. Якби тільки існували в одному світі.",o:["Дискримінант = 0","Дискримінант > 0","Модуль","Протилежні числа"],
+  t:{q:"Скільки дійсних коренів має рівняння x² + 9 = 0?",a:["0"],ex:"x² = −9 — квадрат не буває від’ємним. Коренів немає."}},
+ {h:"Асимптота",q:"Вони ставали все ближчими. Саме тому найболючіше було зрозуміти, що зустрічі не буде.",o:["Паралельні прямі","Дотична","Вершина параболи","Січна"],
+  t:{q:"Яка горизонтальна асимптота графіка y = 1/x + 2? Запишіть число.",a:["2","y=2"],ex:"1/x наближається до нуля, але ніколи його не досягає, тож графік наближається до y = 2."}},
+ {h:"Взаємно прості числа",q:"Між ними не було нічого спільного.",o:["Протилежні числа","Парні числа","Рівні дроби","Кратні числа"],
+  t:{q:"Знайдіть НСД(8; 15).",a:["1"],ex:"8 = 2³, 15 = 3·5 — спільних дільників, крім 1, немає."}},
+ {h:"Дроби з різними знаменниками",q:"Вони просто не знайшли спільної мови.",p:"Точніше, спільного знаменника.",o:["Рівні дроби","Протилежні числа","Мішані числа","Десяткові дроби"],
+  t:{q:"Обчисліть 1/2 + 1/3.",choices:["5/6","2/5","1/6","2/6","1"],ex:"Спільний знаменник 6: 3/6 + 2/6 = 5/6."}}
+];
+const S2=[
+ {h:"Число 1",q:"Воно думало, що воно особливе. А потім дізналося, що воно ні те, ні се.",p:"Ні просте, ні складене.",o:["Число 4","Число 2","Число 9","Число π"],
+  t:{q:"Скільки простих чисел серед 1, 2, 9, 11?",a:["2"],ex:"Прості тут лише 2 і 11. Одиниця не проста, а 9 = 3·3."}},
+ {h:"Число π",q:"Його намагалися скоротити до кількох цифр. Воно все одно продовжувало існувати.",o:["Число 0,25","Число √4","Число 22","Число −1"],
+  t:{q:"Яке з чисел ірраціональне?",choices:["√2","√9","0,(3)","−5","7/2"],ex:"√9 = 3, а 0,(3) = 1/3 — це раціональні числа. √2 не записується звичайним дробом."}},
+ {h:"Модуль",q:"Він навчився приховувати весь негатив. Тому всі думали, що в нього все добре.",o:["Логарифм","Протилежне число","Дріб","Степінь"],
+  t:{q:"Скільки коренів має рівняння |x| = −5?",a:["0"],ex:"Модуль не буває від’ємним, тому коренів немає."}},
+ {h:"Ділення на нуль",q:"Він знав, що це неможливо. Але все одно спробував.",o:["Множення на нуль","Корінь з нуля","Нуль у першому степені","Логарифм одиниці"],
+  t:{q:"При якому x вираз 5/(x − 4) не має змісту?",a:["4","x=4"],ex:"При x = 4 знаменник дорівнює нулю, а на нуль ділити не можна."}},
+ {h:"Мінус перед дужками",q:"Один маленький знак — і всі стосунки всередині зруйновано.",o:["Плюс перед дужками","Знак рівності","Знак ≈","Квадратні дужки"],
+  t:{q:"Розкрийте дужки: −(2 − a).",choices:["a − 2","−2 − a","2 + a","2 − a","−a − 2"],ex:"Мінус перед дужками змінює знаки всіх доданків: −2 + a = a − 2."}},
+];
+const S3=[
+ {h:"Радіус і діаметр",q:"Він був удвічі менший за нього. І все життя йому це нагадували.",o:["Хорда і дотична","Висота і основа","Центр і коло","Січна і хорда"],
+  t:{q:"Діаметр кола дорівнює 14. Знайдіть радіус.",a:["7"],ex:"Радіус удвічі менший за діаметр: 14 : 2 = 7."}},
+ {h:"Центр кола",q:"Усі оберталися навколо нього. А поруч ніхто не залишався.",o:["Хорда","Дотична","Вершина кута","Діагональ"],
+  t:{q:"Кожна точка кола віддалена від центра на 5. Знайдіть діаметр.",a:["10"],ex:"Це радіус, а діаметр удвічі більший: 10."}},
+ {pairs:true,title:"Трикутник із трьох трагедій",legend:["Медіана","Бісектриса","Висота","Діагональ","Середня лінія"],
+  items:[
+   {q:"Вона завжди ділила чужі сторони навпіл. А ніхто не ділився з нею.",a:0},
+   {q:"Все життя ділила чужі кути, поки ніхто не помічав її власного.",a:1},
+   {q:"Її головною метою було впасти. І вона завжди знала, куди саме — під прямим кутом.",a:2}],
+  ex:"Медіана ділить протилежну сторону навпіл, бісектриса ділить кут навпіл, висота опускається перпендикулярно."},
+ {pairs:true,title:"Драма біля кола",legend:["Дотична","Радіус","Січна","Хорда","Центр кола"],
+  items:[
+   {q:"Він торкнувся її життя лише один раз.",a:0},
+   {q:"Вона двічі увійшла в його життя. Обидва рази — ненадовго.",a:2},
+   {q:"Вона з’єднувала дві точки кола, але сама ніколи не могла вийти за його межі.",a:3}],
+  ex:"Дотична має з колом одну спільну точку, січна — дві й виходить за коло, хорда — відрізок між двома точками кола."}
+];
+const S4=[
+ {h:"Вершина параболи",q:"Вона була найвищою точкою його життя. Далі — тільки вниз.",o:["Нуль функції","Асимптота","Точка перетину з Oy","Похідна"],
+  t:{q:"Знайдіть найбільше значення функції y = −x² + 4.",a:["4"],ex:"Вітки вниз, вершина в точці (0; 4), отже найбільше значення 4."}},
+ {h:"Графік функції і вісь Ox",q:"Вони могли зустрітися лише там, де значення стало нулем.",o:["Графік і вісь Oy","Асимптота і графік","Дві паралельні прямі","Вершина і вісь симетрії"],
+  t:{q:"Знайдіть нуль функції y = 2x − 8.",a:["4","x=4"],ex:"2x − 8 = 0, отже x = 4."}},
+ {h:"Логарифм",q:"Він нарешті знайшов число, яке шукав. Але воно виявилося поза областю визначення.",o:["Лінійна функція","Многочлен","Степінь","Відсоток"],
+  t:{q:"Яке найменше ціле x входить в ОДЗ log₂(x − 3)?",a:["4"],ex:"x − 3 > 0, тож x > 3. Найменше ціле — 4."}},
+ {h:"Інтеграл",q:"Він усе життя збирав маленькі частини в одне ціле. А потім виявилося, що межі були неправильні.",o:["Відсоток","Дріб","Логарифм","Модуль"],
+  t:{q:"Обчисліть ∫₀¹ 2x dx.",a:["1"],ex:"Первісна 2x — це x². Підставляємо межі: 1² − 0² = 1."}},
+ {h:"Від’ємний корінь",q:"Він знайшов себе в рівнянні, але відповідь усім не сподобалась.",o:["Дискримінант","Модуль","Нуль функції","Вершина параболи"],
+  t:{q:"Сторона квадрата x задовольняє рівняння x² = 16. Знайдіть сторону.",a:["4"],ex:"x = 4 або x = −4, але сторона не може бути від’ємною. Корінь −4 відкидаємо."}}
+];
+const SERIES=[
+ {n:"Серія 1",t:"Розбиті серця",e:"💔",pool:S1,take:2},
+ {n:"Серія 2",t:"Самотні числа",e:"🥀",pool:S2,take:2},
+ {n:"Серія 3",t:"Геометрична драма",e:"📐",pool:S3,mix:true},
+ {n:"Серія 4",t:"Фінал. Функції",e:"⚰️",pool:S4,take:2}
+];
+
+const $=id=>document.getElementById(id);
+const main=$('main');
+let plan=[],step=0,score=0,max=0,log=[];
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function norm(s){return String(s).toLowerCase().replace(/\s+/g,'').replace(/,/g,'.').replace(/°/g,'').replace(/−/g,'-')}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+function build(){
+  plan=[];max=0;
+  SERIES.forEach(s=>{
+    plan.push({intro:s});
+    const eps=s.mix?[shuffle(s.pool.filter(x=>!x.pairs))[0],shuffle(s.pool.filter(x=>x.pairs))[0]]:shuffle(s.pool).slice(0,s.take);
+    eps.forEach(e=>{plan.push({ep:e,s});max+=e.pairs?3:2});
+  });
+}
+const total=()=>plan.filter(p=>p.ep).length;
+const epIndex=()=>plan.slice(0,step+1).filter(p=>p.ep).length;
+
+function home(){
+  $('count').textContent='';
+  main.innerHTML=`
+  <div class="screen hero"><h1 class="display">Математична<br>мелодрама</h1>
+   <p>Чотири серії найсумніших історій, які коли-небудь траплялися в підручнику. Вгадай, про кого кожна трагедія, і розв’яжи, чим закінчилась серія.</p><span class="candle">🕯️</span></div>
+  <div class="panel"><h3>Як це працює</h3><p>Спершу обираєш героя трагедії з п’яти варіантів, як на НМТ. Потім — коротке завдання про нього, яке можна розв’язати усно. У третій серії чекають логічні пари.</p></div>
+  <button class="cta" id="go">Дивитися першу серію</button>
+  <p class="note">Хустинки бажано. Калькулятор — ні 😉</p>`;
+  $('go').onclick=()=>{build();step=0;score=0;log=[];render()};
+}
+
+function render(){
+  window.scrollTo({top:0});
+  const p=plan[step];
+  if(!p)return finish();
+  $('count').textContent=p.ep?`${epIndex()}/${total()}`:'';
+  if(p.intro){
+    const s=p.intro;
+    main.innerHTML=`<div class="screen hero" style="padding:36px 22px 40px"><div class="ep"><span>${s.n} з 4</span></div>
+      <h1 class="display" style="font-size:clamp(44px,13.5vw,72px)">${s.e} ${s.t}</h1><span class="candle">🕯️</span></div>
+      <button class="cta" id="nx">Дивитися</button>`;
+    $('nx').onclick=next;return;
+  }
+  const e=p.ep;
+  const prog=`<div class="bar"><i style="width:${(epIndex()-1)/total()*100}%"></i></div>`;
+  if(e.pairs) return renderPairs(e,p.s,prog);
+  const opts=shuffle([e.h,...e.o]);
+  main.innerHTML=`${prog}
+   <div class="screen"><div class="ep"><span>${p.s.n}. ${p.s.t}</span><span>${p.s.e}</span></div>
+     <p class="quote">${esc(e.q)}</p><div id="punch"></div></div>
+   <p class="q">Про кого ця трагедія?</p>
+   <div class="opts" id="opts">${opts.map((o,k)=>`<button class="opt" data-v="${esc(o)}"><span class="l">${LET[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+   <div id="tk"></div>`;
+  main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const box=$('opts');if(box.classList.contains('locked'))return;box.classList.add('locked');
+    const ok=b.dataset.v===e.h;if(ok)score++;
+    box.querySelectorAll('.opt').forEach(x=>{if(x.dataset.v===e.h)x.classList.add('right')});
+    if(!ok)b.classList.add('wrong');
+    $('punch').innerHTML=`<p class="punch">${e.p?esc(e.p)+'<br>':''}Це була трагедія: <b>${esc(e.h)}</b> 🕯️</p>`;
+    renderTask(e,ok);
+  });
+}
+
+function renderTask(e,heroOk){
+  const t=e.t;const tk=$('tk');
+  let html=`<div class="task"><p class="tl">Чим закінчилась серія</p><p class="tq">${esc(t.q)}</p>`;
+  if(t.choices){
+    const ch=shuffle(t.choices);
+    html+=`<div class="opts" id="ch">${ch.map((c,k)=>`<button class="opt" data-v="${esc(c)}"><span class="l">${LET[k]}</span><span>${esc(c)}</span></button>`).join('')}</div>`;
+  }else{
+    html+=`<div class="ans"><input id="in" inputmode="decimal" autocomplete="off" placeholder="Відповідь" aria-label="Відповідь"><button class="cta" id="ck">Перевірити</button></div>`;
+  }
+  html+=`<div id="fb"></div></div><button class="cta hidden" id="nx">Далі</button>`;
+  tk.innerHTML=html;
+  const done=(ok,given)=>{
+    if(ok)score++;
+    log.push({h:e.h,pts:(heroOk?1:0)+(ok?1:0),of:2});
+    $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Правильно 💙':'Не цього разу. Відповідь: '+esc(t.choices?t.choices[0]:t.a[0])}</b>${esc(t.ex)}</div>`;
+    $('nx').classList.remove('hidden');$('nx').onclick=next;
+    $('nx').scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  if(t.choices){
+    tk.querySelectorAll('#ch .opt').forEach(b=>b.onclick=()=>{
+      const box=$('ch');if(box.classList.contains('locked'))return;box.classList.add('locked');
+      const ok=b.dataset.v===t.choices[0];
+      box.querySelectorAll('.opt').forEach(x=>{if(x.dataset.v===t.choices[0])x.classList.add('right')});
+      if(!ok)b.classList.add('wrong');done(ok);
+    });
+  }else{
+    const inp=$('in'),ck=$('ck');
+    const go=()=>{if(!inp.value.trim()||inp.disabled)return;inp.disabled=true;ck.disabled=true;
+      const ok=t.a.map(norm).includes(norm(inp.value));inp.classList.add(ok?'ok':'no');done(ok)};
+    ck.onclick=go;inp.onkeydown=ev=>{if(ev.key==='Enter')go()};
+    inp.focus({preventScroll:true});
+  }
+  tk.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function renderPairs(e,s,prog){
+  const pick=[null,null,null];
+  main.innerHTML=`${prog}
+   <div class="screen"><div class="ep"><span>${s.n}. ${s.t}</span><span>${s.e}</span></div>
+     <p class="quote" style="font-size:21px">Логічні пари: ${esc(e.title)}</p>
+     <p class="punch" style="margin-top:8px">Установіть відповідність між трагедією (1–3) та її героєм (А–Д).</p></div>
+   <div class="panel legend">${e.legend.map((l,k)=>`<span><b>${LET[k]}</b>${esc(l)}</span>`).join('')}</div>
+   ${e.items.map((it,i)=>`<div class="pair"><p class="pq"><b>${i+1}</b>«${esc(it.q)}»</p><div class="letters" data-i="${i}">${LET.map((L,k)=>`<button data-k="${k}" aria-label="${i+1} — ${L}">${L}</button>`).join('')}</div></div>`).join('')}
+   <button class="cta" id="ck" disabled>Перевірити</button><div id="fb"></div><button class="cta hidden" id="nx">Далі</button>`;
+  let locked=false;
+  main.querySelectorAll('.letters').forEach(row=>{
+    const i=+row.dataset.i;
+    row.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(locked)return;pick[i]=+b.dataset.k;
+      row.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));
+      $('ck').disabled=pick.includes(null)});
+  });
+  $('ck').onclick=()=>{
+    if(locked)return;locked=true;$('ck').classList.add('hidden');
+    let got=0;
+    main.querySelectorAll('.letters').forEach(row=>{
+      const i=+row.dataset.i,a=e.items[i].a;
+      row.querySelectorAll('button').forEach(x=>{x.classList.remove('sel');const k=+x.dataset.k;
+        if(k===a)x.classList.add('right');else if(k===pick[i])x.classList.add('wrong')});
+      if(pick[i]===a)got++;
+    });
+    score+=got;log.push({h:e.title,pts:got,of:3});
+    $('fb').innerHTML=`<div class="fb ${got===3?'ok':'no'}"><b>${got} з 3 ${got===3?'💙':''}</b>${esc(e.ex)}</div>`;
+    $('nx').classList.remove('hidden');$('nx').onclick=next;$('nx').scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+}
+
+function next(){step++;render()}
+
+function finish(){
+  $('count').textContent='';
+  const r=score/max;let t,d;
+  if(r>=.9){t='Головний критик мелодрам';d='Ти впізнаєш кожну математичну трагедію з першого речення. НМТ тебе вже не здивує 😎'}
+  else if(r>=.7){t='Постійний глядач';d='Майже всі серії розгадано. Ще трохи практики — і жодна трагедія не застане зненацька.'}
+  else if(r>=.45){t='Плакав на фіналі';d='Деякі серії вибили з колії. Перечитай пояснення: там уся розгадка.'}
+  else{t='Пропустив пару серій';d='Схоже, деякі теми варто передивитися. Добре, що є записи вебінарів 💙'}
+  main.innerHTML=`<div class="screen result"><p class="display big">${score}<small>/${max}</small></p><h2 class="display">${t}</h2><p>${d}</p><span class="candle">🕯️</span></div>
+   <div class="panel"><h3>Титри</h3><ul class="cast">${log.map(l=>`<li><span>${esc(l.h)}</span><span>${l.pts}/${l.of}</span></li>`).join('')}</ul></div>
+   <button class="cta" id="again">Дивитися нові серії</button>
+   <p class="note">Кожного разу герої трохи інші. Надішли скрін свого результату в чат 🕯️</p>`;
+  $('again').onclick=()=>{build();step=0;score=0;log=[];render()};
+  window.scrollTo({top:0});
+}
+home();
+</script>
+</body>
+</html>
